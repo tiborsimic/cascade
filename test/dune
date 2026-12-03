@@ -1,0 +1,8 @@
+; Written by GitHub Copilot (AI assistant).
+
+; test_cascade: assertion-based tests.
+; trace: golden-output test, compared with trace.expected.
+
+(tests
+ (names test_cascade trace)
+ (libraries cascade))

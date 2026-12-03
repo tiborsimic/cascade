@@ -1,0 +1,17 @@
+== mixing_engines
+8 | let d = E2.create_map (module Int) succ v
+                                            ^
+Error: The value "v" has type "(Int.t, Cascade.var) E1.node"
+       but an expression was expected of type "(int, 'a) E2.node"
+== set_on_const
+7 | let () = E.set k 5
+                   ^
+Error: The value "k" has type "(Int.t, Cascade.const) E.node"
+       but an expression was expected of type "(Int.t, Cascade.var) E.node"
+       Type "Cascade.const" is not compatible with type "Cascade.var"
+== set_on_derived
+8 | let () = E.set d 5
+                   ^
+Error: The value "d" has type "(Int.t, Cascade.derived) E.node"
+       but an expression was expected of type "(Int.t, Cascade.var) E.node"
+       Type "Cascade.derived" is not compatible with type "Cascade.var"

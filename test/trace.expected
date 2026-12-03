@@ -1,0 +1,51 @@
+
+== laziness, caching and early cutoff ==
+    [compute] positive
+    [compute] label
+  evaluate label = "positive"
+  evaluate label = "positive"   (cached)
+  set source 20
+    [compute] positive
+  evaluate label = "positive"   (positive unchanged: label cut off)
+  set source -5
+    [compute] positive
+    [compute] label
+  evaluate label = "non-positive"
+
+== diamond: each node computed once per change ==
+    [compute] left
+    [compute] right
+    [compute] bottom
+  evaluate bottom = 10
+  set source 4
+    [compute] left
+    [compute] right
+    [compute] bottom
+  evaluate bottom = 13
+
+== bind: only the selected branch runs ==
+    [bind] choose celsius
+    [compute] celsius
+  evaluate shown = 20
+  set sensor 30
+    [compute] celsius
+  evaluate shown = 30
+  set use_celsius false
+    [bind] choose fahrenheit
+    [compute] fahrenheit
+  evaluate shown = 86
+
+== listeners on a heartbeat ==
+  set temp 18; stabilize
+    [compute] status
+    [notify] status = ok
+  set temp 20; stabilize
+    [compute] status
+  set temp 27; stabilize
+    [compute] status
+    [notify] status = hot
+  set temp 30; stabilize
+    [compute] status
+  set temp 22; stabilize
+    [compute] status
+    [notify] status = ok

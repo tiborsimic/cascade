@@ -1,0 +1,5 @@
+; Written by GitHub Copilot (AI assistant).
+
+(executables
+ (names spreadsheet build_system monitoring golden_records)
+ (libraries cascade))

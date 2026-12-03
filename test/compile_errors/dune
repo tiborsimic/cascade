@@ -1,0 +1,19 @@
+; Written by GitHub Copilot (AI assistant).
+
+; Each file here must FAIL to compile. The rule captures the compiler's
+; error message and compares it with the .expected file.
+
+(rule
+ (deps
+  %{cmi:../../lib/cascade}
+  (glob_files *.ml))
+ (action
+  (with-stdout-to
+   errors.output
+   (system
+    "for f in mixing_engines set_on_const set_on_derived; do echo \"== $f\"; if out=$(%{ocamlc} -I $(dirname %{cmi:../../lib/cascade}) -stop-after typing -c $f.ml 2>&1); then echo 'UNEXPECTEDLY COMPILED'; else echo \"$out\" | grep -v '^File '; fi; done"))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff errors.expected errors.output)))
